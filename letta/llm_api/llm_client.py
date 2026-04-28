@@ -108,6 +108,13 @@ class LLMClient:
                     put_inner_thoughts_first=put_inner_thoughts_first,
                     actor=actor,
                 )
+            case ProviderType.litellm:
+                from letta.llm_api.litellm_client import LiteLLMClient
+
+                return LiteLLMClient(
+                    put_inner_thoughts_first=put_inner_thoughts_first,
+                    actor=actor,
+                )
             case ProviderType.deepseek:
                 from letta.llm_api.deepseek_client import DeepseekClient
 
